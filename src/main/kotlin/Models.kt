@@ -9,3 +9,9 @@ data class InventoryItem(
     val manufacturer: String,
     val category: String
 )
+
+data class FileOperation<T>(
+    val success: Boolean,
+    val payload: T,
+    val errorMessage: String = ""
+)
