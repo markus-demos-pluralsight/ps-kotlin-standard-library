@@ -45,7 +45,39 @@ fun main() {
             }
 
             4 -> {
-                // TODO: implement export data for a single category
+                val loadResult = loadFile("inventory.csv")
+                if (loadResult.success) {
+                    val items = loadResult.payload
+                    val categories = getCategories(items)
+
+                    println("Select a category:")
+
+                    for (i in categories.indices) {
+                        println("$i. ${categories[i]}")
+                    }
+
+                    val input = readlnOrNull()
+                    if (input != null) {
+                        val option = input.toIntOrNull()
+                        if (option != null) {
+                            val selectedCategory = categories[option]
+                            val filteredItems = filterItemsByCategory(items, selectedCategory)
+                            checkForFolder(PROCESSING_FOLDER)
+                            val fileResult =
+                                writeItemsToFile(
+                                    PROCESSING_FOLDER,
+                                    "category-$selectedCategory.txt",
+                                    filteredItems,
+                                    overwriteFiles
+                                )
+                            if (!fileResult.success) {
+                                println(fileResult.errorMessage)
+                            }
+                        }
+                    }
+                } else {
+                    println(loadResult.errorMessage)
+                }
             }
 
             5 -> {
