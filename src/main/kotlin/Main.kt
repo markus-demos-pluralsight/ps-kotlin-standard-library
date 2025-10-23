@@ -46,15 +46,17 @@ fun main() {
                     checkForFolder(PROCESSING_FOLDER)
                     val groupedItems = groupItemsByCategory(loadResult.payload)
                     for (group in groupedItems) {
-                        val fileResult =
-                            writeItemsToFile(
-                                PROCESSING_FOLDER,
-                                "category-${group.key.replace(" ", "-")}.txt",
-                                group.value,
-                                overwriteFiles
-                            )
-                        if (!fileResult.success) {
-                            println(fileResult.errorMessage)
+                        with(group) {
+                            val fileResult =
+                                writeItemsToFile(
+                                    PROCESSING_FOLDER,
+                                    "category-${key.replace(" ", "-")}.txt",
+                                    value,
+                                    overwriteFiles
+                                )
+                            if (!fileResult.success) {
+                                println(fileResult.errorMessage)
+                            }
                         }
                     }
                 }
