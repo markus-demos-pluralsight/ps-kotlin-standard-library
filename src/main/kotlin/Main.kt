@@ -41,7 +41,23 @@ fun main() {
             }
 
             3 -> {
-                // TODO: implement export data grouped by category
+                val loadResult = loadFile("inventory.csv")
+                if (loadResult.success) {
+                    checkForFolder(PROCESSING_FOLDER)
+                    val groupedItems = groupItemsByCategory(loadResult.payload)
+                    for (group in groupedItems) {
+                        val fileResult =
+                            writeItemsToFile(
+                                PROCESSING_FOLDER,
+                                "category-${group.key.replace(" ", "-")}.txt",
+                                group.value,
+                                overwriteFiles
+                            )
+                        if (!fileResult.success) {
+                            println(fileResult.errorMessage)
+                        }
+                    }
+                }
             }
 
             4 -> {

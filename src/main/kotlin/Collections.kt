@@ -9,3 +9,7 @@ fun getCategories(items: List<InventoryItem>): List<String> {
 fun filterItemsByCategory(items: List<InventoryItem>, category: String): List<InventoryItem> {
     return items.filter { it.category == category }
 }
+
+fun groupItemsByCategory(items: List<InventoryItem>): Map<String, List<InventoryItem>> {
+    return items.groupBy { it.category }
+}
