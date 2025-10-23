@@ -1,6 +1,7 @@
 package com.pluralsight.carvedRockInventory
 
 import kotlinx.datetime.LocalDate
+import kotlinx.datetime.format
 import kotlinx.datetime.format.char
 
 data class InventoryItem(
@@ -17,6 +18,9 @@ data class InventoryItem(
         char('/')
         year()
     }
+
+    override fun toString() =
+        "Received $quantity $productName from $manufacturer on ${arrivalDate.format(dateFormat)}"
 }
 
 data class FileOperation<T>(
