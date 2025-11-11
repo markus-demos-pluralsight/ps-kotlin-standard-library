@@ -2,6 +2,7 @@ package com.pluralsight.carvedRockInventory
 
 import java.util.Locale.getDefault
 
+const val PROCESSING_FOLDER = "processing"
 var overwriteFiles = false
 var overwriteFolders = false
 
@@ -16,24 +17,27 @@ fun main() {
                 if (result.success) {
                     result.payload.map {
                         println(it)
-                        }
                     }
+                }
             }
 
             2 -> {
                 val loadResult = loadFile("inventory.csv")
                 if (loadResult.success) {
+                    checkForFolder(PROCESSING_FOLDER)
                     val fileResult =
                         writeItemsToFile(
+                            PROCESSING_FOLDER,
                             "raw-data.txt",
-                            loadResult.payload
-                            )
+                            loadResult.payload,
+                            overwriteFiles
+                        )
                     if (!fileResult.success) {
                         println(fileResult.errorMessage)
-                        }
-                    } else {
-                    println(loadResult.errorMessage)
                     }
+                } else {
+                    println(loadResult.errorMessage)
+                }
             }
 
             3 -> {
@@ -45,12 +49,31 @@ fun main() {
             }
 
             5 -> {
-                // TODO: implement prepare data for transfer
+                val folderName = "transfer"
+                checkForFolder(folderName)
+                val result = moveFiles(PROCESSING_FOLDER, folderName, overwriteFiles)
+                if (!result.success) {
+                    println(result.errorMessage)
+                }
+
             }
 
             9 -> showConfiguration()
         }
         option = showMenu()
+    }
+
+}
+
+fun checkForFolder(folderName: String) {
+    val folderCheck = checkIfFolderExists(folderName)
+    if (folderCheck.success && folderCheck.payload) {
+        println("SUCCESS: $folderName already exists")
+    } else {
+        val result = createOutputFolder(folderName, overwriteFolders)
+        if (!result.success) {
+            println(result.errorMessage)
+        }
     }
 
 }
