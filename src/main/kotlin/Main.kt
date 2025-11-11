@@ -12,11 +12,28 @@ fun main() {
     while (option != 0) {
         when (option) {
             1 -> {
-                // TODO: implement data in console
+                val result = loadFile("inventory.csv")
+                if (result.success) {
+                    result.payload.map {
+                        println(it)
+                        }
+                    }
             }
 
             2 -> {
-                // TODO: implement raw data export
+                val loadResult = loadFile("inventory.csv")
+                if (loadResult.success) {
+                    val fileResult =
+                        writeItemsToFile(
+                            "raw-data.txt",
+                            loadResult.payload
+                            )
+                    if (!fileResult.success) {
+                        println(fileResult.errorMessage)
+                        }
+                    } else {
+                    println(loadResult.errorMessage)
+                    }
             }
 
             3 -> {
